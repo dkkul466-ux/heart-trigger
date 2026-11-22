@@ -27,25 +27,67 @@ const charImg = document.querySelector(".char-img");
 const charSection = document.querySelector(".characters");
 
 
+
+
 function showCharacter(index) {
   const c = characters[index];
-  charButtons.forEach((b) => b.classList.toggle("is-active", Number(b.dataset.char) === index));
+
+  if (!c) return;
+
+  // 1. 선택된 캐릭터 버튼 표시
+  charButtons.forEach((btn) => {
+    const isSelected = Number(btn.dataset.char) === index;
+    btn.classList.toggle("is-active", isSelected);
+  });
+
+  // 2. 캐릭터 이름과 설명 변경
   document.querySelector(".char-name").textContent = c.name;
   document.querySelector(".char-desc").textContent = c.desc;
+
+  // 3. 캐릭터 번호 변경
+  const number = document.getElementById("charNumber");
+
+  if (number) {
+    number.textContent =
+      "CHARACTER " + String(index + 1).padStart(2, "0");
+  }
+
+  // 4. 전신 일러스트 변경
   charImg.src = c.img;
   charImg.alt = c.name;
+
+  // 5. SD 캐릭터 장식 변경
+  const sdImages = [
+    "images/sd-seo.png",
+    "images/sd-ryu.png",
+    "images/sd-jung.png"
+  ];
+
+  const sdDecoration = document.querySelector(".char-decoration");
+
+  if (sdDecoration) {
+    sdDecoration.src = sdImages[index];
+  }
+
+  // 6. 캐릭터별 테마 색상 변경
   charSection.style.setProperty("--char-color", c.color);
 
-  // 애니메이션을 처음부터 다시 재생
+  // 7. 전환 애니메이션
   charImg.classList.remove("is-switching");
   void charImg.offsetWidth;
   charImg.classList.add("is-switching");
 }
 
+// 캐릭터 버튼 클릭 이벤트
 charButtons.forEach((btn) => {
-  btn.addEventListener("click", () => showCharacter(Number(btn.dataset.char)));
+  btn.addEventListener("click", () => {
+    showCharacter(Number(btn.dataset.char));
+  });
 });
+
+// 처음 페이지를 열었을 때 서이현 표시
 showCharacter(0);
+
 
 // 소식 탭: 누른 탭에 표시만 바뀜 (목록 바꾸기는 직접 추가해 보세요)
 const tabs = document.querySelectorAll(".tab");
@@ -63,7 +105,7 @@ const dots = document.querySelectorAll(".dots-nav a, .nav-menu a");const observe
       dots.forEach((d) => d.classList.toggle("is-active", d.getAttribute("href") === "#" + entry.target.id));
     }
   });
-}, { threshold: 0.5 });
+}, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
 document.querySelectorAll("section").forEach((s) => observer.observe(s));
 
 // 사전예약 신청
