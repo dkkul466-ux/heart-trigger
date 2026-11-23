@@ -1,0 +1,170 @@
+
+
+:root {
+  --glitch-cyan: #3fe0ff;   /* 분홍과 짝을 이루는 색 어긋남용 하늘색 */
+}
+
+
+/* ---------- 1. 화면 전체에 옅은 노이즈 질감 ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+/* ---------- 2. 메인: 주사선 + 로고 글리치 등장 (가장 큰 연출) ---------- */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 4px);
+  /* 아래로 갈수록만 줄무늬가 보이고, 키아트 위쪽은 깨끗하게 */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, #000 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, #000 100%);
+}
+.hero-content { position: relative; z-index: 1; }
+
+.hero-logo { animation: logoGlitch 1s steps(1) 0.3s both; }
+
+@keyframes logoGlitch {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; clip-path: inset(0 0 55% 0); transform: translateX(-14px);
+         filter: drop-shadow(-6px 0 var(--glitch-cyan)) drop-shadow(6px 0 var(--point)); }
+  30%  { clip-path: inset(50% 0 0 0); transform: translateX(12px); }
+  45%  { clip-path: inset(20% 0 35% 0); transform: translateX(-6px); }
+  60%  { clip-path: inset(0); transform: none;
+         filter: drop-shadow(-3px 0 var(--glitch-cyan)) drop-shadow(3px 0 var(--point)); }
+  80%  { filter: drop-shadow(-1px 0 var(--glitch-cyan)) drop-shadow(1px 0 var(--point)); }
+  100% { opacity: 1; clip-path: inset(0); transform: none; filter: none; }
+}
+
+
+/* ---------- 3. 제목: 색 어긋남 + 화면에 들어올 때 한 번 지직 ---------- */
+/* glitch.js가 제목에 .glitch 클래스와 data-text를 자동으로 붙입니다 */
+.glitch {
+  position: relative;
+  text-shadow:
+    -2px 0 rgba(63, 224, 255, 0.5),
+     2px 0 rgba(240, 106, 155, 0.5);
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  text-shadow: none;
+  pointer-events: none;
+}
+.glitch::before { color: var(--glitch-cyan); }
+.glitch::after  { color: var(--point); }
+
+.glitch.is-glitching::before { animation: sliceA 0.6s steps(1); }
+.glitch.is-glitching::after  { animation: sliceB 0.6s steps(1); }
+
+@keyframes sliceA {
+  0%   { opacity: 0.9; clip-path: inset(10% 0 70% 0); transform: translateX(-6px); }
+  20%  { clip-path: inset(60% 0 20% 0); transform: translateX(5px); }
+  40%  { clip-path: inset(30% 0 50% 0); transform: translateX(-3px); }
+  60%  { clip-path: inset(80% 0 5% 0);  transform: translateX(4px); }
+  80%  { clip-path: inset(45% 0 40% 0); transform: translateX(-2px); }
+  100% { opacity: 0; }
+}
+@keyframes sliceB {
+  0%   { opacity: 0.9; clip-path: inset(65% 0 15% 0); transform: translateX(6px); }
+  20%  { clip-path: inset(15% 0 70% 0); transform: translateX(-5px); }
+  40%  { clip-path: inset(50% 0 30% 0); transform: translateX(3px); }
+  60%  { clip-path: inset(5% 0 80% 0);  transform: translateX(-4px); }
+  80%  { clip-path: inset(35% 0 45% 0); transform: translateX(2px); }
+  100% { opacity: 0; }
+}
+
+/* 지스타 큰 제목은 줄바꿈이 있어 색 어긋남만 */
+.gstar-title {
+  text-shadow:
+    -3px 0 rgba(63, 224, 255, 0.55),
+     3px 0 rgba(240, 106, 155, 0.35);
+}
+
+
+/* ---------- 4. 찢긴 섹션 경계 (소식, 사전예약 위아래) ---------- */
+.news::before,
+.news::after,
+.prereg::before,
+.prereg::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: var(--dark);
+  pointer-events: none;
+}
+.news::before,
+.prereg::before {
+  top: -1px;
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 96% 70%, 91% 30%, 86% 85%, 80% 45%, 73% 100%,
+                     67% 35%, 60% 75%, 52% 20%, 45% 90%, 38% 40%, 31% 70%, 24% 15%,
+                     17% 80%, 10% 35%, 4% 65%, 0 30%);
+}
+.news::after,
+.prereg::after {
+  bottom: -1px;
+  clip-path: polygon(0 100%, 100% 100%, 100% 55%, 95% 25%, 89% 70%, 83% 10%, 77% 60%, 70% 30%,
+                     64% 85%, 57% 40%, 50% 75%, 43% 0, 36% 55%, 29% 25%, 22% 80%,
+                     15% 35%, 8% 70%, 3% 20%, 0 60%);
+}
+
+
+/* ---------- 5. 버튼: 마우스를 올리면 살짝 지직 ---------- */
+.btn:hover {
+  animation: btnJitter 0.25s steps(2);
+  text-shadow: -2px 0 var(--glitch-cyan);
+}
+@keyframes btnJitter {
+  0%   { transform: translate(-2px, -2px); }
+  50%  { transform: translate(2px, -1px); }
+  100% { transform: translateY(-2px); }
+}
+
+
+/* ---------- 6. 캐릭터 전환: 짧고 약한 글리치 ---------- */
+.char-img.is-switching { animation: charGlitch 0.3s ease-out; }
+
+@keyframes charGlitch {
+  0%   { opacity: 0; transform: translateX(6px);
+         filter: drop-shadow(-3px 0 var(--glitch-cyan)) drop-shadow(3px 0 var(--point)); }
+  40%  { opacity: 1; transform: translateX(-2px);
+         filter: drop-shadow(-1px 0 var(--glitch-cyan)) drop-shadow(1px 0 var(--point)); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+
+/* ---------- 7. 세계관 '노이즈' 카드만 지직거리는 질감 ---------- */
+.world-card:first-child {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 4px),
+    linear-gradient(135deg, rgba(63, 224, 255, 0.08), transparent 40%),
+    var(--panel);
+}
+.world-card:first-child h3 {
+  text-shadow:
+    -2px 0 var(--glitch-cyan),
+     2px 0 rgba(240, 106, 155, 0.6);
+}
+
+
+/* 움직임 줄이기 설정을 켠 사용자는 글리치 끄기 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo,
+  .char-img.is-switching,
+  .btn:hover { animation: none; }
+  .glitch::before,
+  .glitch::after { display: none; }
+}
