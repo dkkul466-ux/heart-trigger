@@ -3,30 +3,30 @@ const characters = [
   {
     name: "서이현",
     role: "체육 선생님",
-    desc: "거합도를 취미로 하는 무뚝뚝한 체육 선생님. 학생들을 세심하게 살피고 위기가 닥치면 가장 먼저 움직인다. 학생을 지키다 노이즈의 습격으로 한쪽 눈에 큰 상처를 입었다.",
-    img: "images/char-seo.png",
+    desc: "무뚝뚝한 인상 뒤에 학생들을 향한 세심한 배려를 숨긴 체육 선생님. 거합도를 즐기며, 위기의 순간에는 누구보다 먼저 학생들을 지키기 위해 움직인다. 노이즈의 습격으로 한쪽 눈에 상처를 입었지만, 그 책임감은 여전하다.",
+    img: "images/standing-seo.png",
     sd: "images/sd-seo.png",
     color: "#6f87a8",
-    // 오른쪽 정보 표: [항목, 내용] — [입력] 부분을 팀 설정으로 채우세요
-    info: [["전투 스타일", "거합도"], ["공명 능력", "[입력]"], ["좋아하는 것", "[입력]"]]
+    // INFO: 공명 능력 및 일부 항목은 팀 확인 전 임시 설정입니다.
+    info: [["전투 스타일", "거합도"], ["공명 능력", "신체 강화"], ["좋아하는 것", "운동, 스포츠 음료"]]
   },
   {
     name: "류호연",
     role: "태권소녀",
-    desc: "명랑하고 능글맞은 태권소녀. 어릴 적 노이즈 구역에서 독기에 노출된 후유증으로 남의 시선을 신경 쓰지만, 주인공과 가까워지며 있는 그대로의 자신을 받아들이게 된다.",
+    desc: "명랑한 미소와 능글맞은 태도가 매력적인 태권소녀. 어린 시절 노이즈 구역에서 독기에 노출된 후유증으로 타인의 시선을 의식한다. 주인공과의 만남을 통해 조금씩 있는 그대로의 자신을 받아들여 간다.",
     img: "images/standing-ryu.png",
     sd: "images/sd-ryu.png",
     color: "#ff5a2a",
-    info: [["전투 스타일", "태권도"], ["공명 능력", "[입력]"], ["좋아하는 것", "[입력]"]]
+    info: [["전투 스타일", "태권도"], ["공명 능력", "감각 증폭"], ["좋아하는 것", "스마트폰, 여우 인형"]]
   },
   {
     name: "정유나",
     role: "4차원 선배",
-    desc: "중2병에 걸린 4차원 선배, 자칭 'Dark Flame Adapter'. 당당한 겉모습 뒤에 평범해진 자신에 대한 열등감을 숨기고 있으며, 주인공만이 그 상처를 알아본다.",
-    img: "images/char-jung.png",
+    desc: "자칭 ‘Dark Flame Adapter’. 독특한 언행과 당당한 태도로 존재감을 드러내는 4차원 선배. 그러나 그 자신감 뒤에는 평범해진 자신에 대한 열등감이 숨어 있다. 주인공은 그 화려한 겉모습 너머의 상처를 알아본다.",
+    img: "images/standing-jung.png",
     sd: "images/sd-jung.png",
     color: "#9b4dff",
-    info: [["전투 스타일", "[입력]"], ["공명 능력", "[입력]"], ["좋아하는 것", "[입력]"]]
+    info: [["전투 스타일", "이능력 전투"], ["공명 능력", "흑염 조작"], ["좋아하는 것", "오컬트, 비밀 노트"]]
   }
 ];
 
@@ -91,6 +91,11 @@ function showCharacter(index) {
   charImg.classList.remove("is-switching");
   void charImg.offsetWidth;
   charImg.classList.add("is-switching");
+
+  // SD 아이콘도 바뀔 때 톡 튀어나오는 연출
+  sdDecoration.classList.remove("is-switching");
+  void sdDecoration.offsetWidth;
+  sdDecoration.classList.add("is-switching");
 }
 
 charButtons.forEach((btn) => {
@@ -139,7 +144,7 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  formMsg.textContent = "사전예약이 완료되었습니다!";
+  formMsg.textContent = "시연용 화면입니다. 실제 사전예약은 접수되지 않습니다.";
   form.reset();
 });
 

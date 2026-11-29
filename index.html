@@ -6,17 +6,16 @@
   <title>HEART TRIGGER 공식 사이트</title>
   <meta name="description" content="뽑기 없이 즐기는 미소녀 공략 게임, HEART TRIGGER 공식 사이트">
 
-  <!-- SNS 공유 미리보기: images/og-image.png (1200x630) 파일을 만들어 넣으세요 -->
+  <!-- SNS 공유 미리보기: images/keyart.jpg (1200x630) 파일을 만들어 넣으세요 -->
   <meta property="og:title" content="HEART TRIGGER 공식 사이트">
   <meta property="og:description" content="뽑기 없이 즐기는 미소녀 공략 게임">
-  <meta property="og:image" content="images/og-image.png">
+  <meta property="og:image" content="images/keyart.jpg">
   <link rel="icon" href="images/favicon.png">
 
   <!-- 글꼴: Pretendard -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="glitch.css">   ← 추가
+  <link rel="stylesheet" href="glitch.css">
 </head>
 <body>
 
@@ -63,7 +62,7 @@
 
         <div class="hero-buttons">
           <a href="#prereg" class="btn">사전등록</a>
-          <a href="#" class="btn btn-secondary">PC 다운로드</a>
+          <a href="#launch" class="btn btn-secondary">PC 다운로드</a>
         </div>
       </div>
     </section>
@@ -81,16 +80,16 @@
           <h2 class="launch-title">정식 출시</h2>
 
           <!-- [ ] 부분을 실제 날짜로 바꾸세요 -->
-          <p class="launch-date"><time datetime="">[출시일]</time></p>
-          <p class="launch-time">[출시 시각] 오픈</p>
+          <p class="launch-date"><time datetime="">추후 공개</time></p>
+          <p class="launch-time">출시 시각 추후 공개</p>
 
           <div class="launch-nogacha-row">
             <span class="sticker">뽑기 없음</span>
             <p class="launch-desc">뽑기 없이 즐기는 미소녀 공략 게임!</p>
           </div>
 
-          <a href="#" class="btn btn-lg">
-            공식 홈페이지 다운로드
+          <a class="btn btn-lg" aria-disabled="true">
+            공식 홈페이지 다운로드 (준비 중)
             <small>Windows PC</small>
           </a>
           <p class="launch-download-note">설치 방법은 아래 안내를 확인하세요.</p>
@@ -101,7 +100,7 @@
       <div class="launch-guide">
         <div class="card launch-predl">
           <h3>사전 다운로드</h3>
-          <p class="launch-predl-date">[사전 다운로드 개방 일시]</p>
+          <p class="launch-predl-date">추후 공개</p>
           <p>이 시각부터 런처에서 게임 데이터를 미리 받을 수 있습니다. 출시 당일 기다리지 않고 바로 시작하려면 미리 받아 두세요.</p>
         </div>
 
@@ -117,30 +116,37 @@
         </div>
       </div>
 
-      <!-- 출시 혜택 안내 이미지 -->
+      <!-- 출시 기념 혜택 슬라이드: 슬라이드를 늘리려면 <article class="slide"> 블록을 복사해 추가 -->
       <div class="launch-benefit">
         <h3 class="sub-title">출시 기념 특별 혜택</h3>
-        <div class="launch-image">
-          <img src="images/launch-benefit.png" alt="HEART TRIGGER 출시 기념 혜택 안내" loading="lazy">
-        </div>
-      </div>
 
-      <!-- 리딤코드 + 7일 출석 -->
-      <div class="launch-events">
-        <div class="card">
-          <span class="label">SPECIAL REWARD</span>
-          <h3>리딤코드 보상</h3>
-          <p>특별한 리딤코드를 입력하고 게임 내 보상을 획득하세요!</p>
-          <div class="placeholder">리딤코드 안내 이미지</div>
-        </div>
+        <div class="benefit-slider" id="benefitSlider" aria-roledescription="carousel" aria-label="출시 기념 혜택">
+          <div class="slider-viewport">
+                       <div class="slider-track">
 
-        <div class="card">
-          <span class="label">7 DAYS EVENT</span>
-          <h3>7일 출석 이벤트</h3>
-          <p>7일 동안 출석하고 다양한 보상을 획득하세요!</p>
-          <div class="placeholder">7일 출석 보상 이미지</div>
+              <!-- 슬라이드 1: 출시 기념 혜택 -->
+              <div class="slide">
+                <div class="event-preview"><div><small>LAUNCH EVENT / 01</small><h4>새로운 시작,<br>특별한 혜택</h4><p>출시 기념 이벤트 상세 내용은 추후 공개됩니다.</p></div><img src="images/prereg-reward-icon1.png" alt="성장 재화 이미지"></div>
+              </div>
+
+              <!-- 슬라이드 2: 리딤코드 -->
+              <div class="slide">
+                <img src="images/redeem.jpg" alt="리딤코드 HRTS2TRG, 유효기간 2027년 3월 11일부터 3월 14일까지" loading="lazy">
+              </div>
+
+              <!-- 슬라이드 3: 7일 출석 (이미지가 준비되면 아래 줄을 <img src="images/attendance.jpg" alt="7일 출석 이벤트 보상 안내" loading="lazy"> 로 교체) -->
+              <div class="slide">
+                <div class="event-preview attendance"><div><small>LOGIN EVENT / 03</small><h4>7일 출석<br>이벤트</h4><p>상세 보상 및 일정은 추후 공개됩니다.</p></div><img src="images/prereg-reward-icon2.png" alt="장식용 선물 이미지"></div>
+              </div>
+
+            </div>
+          </div>
+          <div class="slider-controls">
+            <button class="slider-btn slider-prev" type="button" aria-label="이전 혜택">&#8249;</button>
+            <div class="slider-dots"></div><span class="slider-count" aria-live="polite"></span>
+            <button class="slider-btn slider-next" type="button" aria-label="다음 혜택">&#8250;</button>
+          </div>
         </div>
-      </div>
     </section>
 
     <!-- ========== 3. 소식 ========== -->
@@ -150,7 +156,7 @@
       <div class="news-wrap">
         <div class="news-banner">
           <span class="sticker">NEW</span>
-          [대표 소식 배너 이미지]
+          <img src="images/redeem.jpg" alt="리딤코드 이벤트 안내">
         </div>
 
         <div class="news-list">
@@ -162,10 +168,10 @@
           </div>
 
           <ul>
-            <li><span>공지</span> [소식 제목 1] <em>[날짜]</em></li>
-            <li><span>이벤트</span> [소식 제목 2] <em>[날짜]</em></li>
-            <li><span>업데이트</span> [소식 제목 3] <em>[날짜]</em></li>
-            <li><span>공지</span> [소식 제목 4] <em>[날짜]</em></li>
+            <li><span>공지</span> 정식 출시 안내 예정</li>
+            <li><span>이벤트</span> 리딤코드 이벤트 안내 <em>2027.03.11~03.14</em></li>
+            <li><span>업데이트</span> 업데이트 소식 준비 중</li>
+            <li><span>공지</span> G-STAR 2026 참가 안내</li>
           </ul>
         </div>
       </div>
@@ -185,7 +191,7 @@
         <!-- 왼쪽: 캐릭터 선택 카드 (얼굴 썸네일 + 이름 + 역할) -->
         <div class="char-list" aria-label="캐릭터 선택">
           <button class="char-btn is-active" type="button" data-char="0">
-            <img class="char-btn-thumb" src="images/char-seo.png" alt="">
+            <img class="char-btn-thumb" src="images/standing-seo.png" alt="">
             <span class="char-btn-text">
               <span class="char-btn-name">서이현</span>
               <span class="char-btn-role">체육 선생님</span>
@@ -199,7 +205,7 @@
             </span>
           </button>
           <button class="char-btn" type="button" data-char="2">
-            <img class="char-btn-thumb" src="images/char-jung.png" alt="">
+            <img class="char-btn-thumb" src="images/standing-jung.png" alt="">
             <span class="char-btn-text">
               <span class="char-btn-name">정유나</span>
               <span class="char-btn-role">4차원 선배</span>
@@ -210,27 +216,21 @@
         <!-- 가운데: 전신 일러스트 -->
         <div class="character-visual">
           <div class="char-art">
-            <img class="char-img" src="images/char-seo.png" alt="서이현">
+            <img class="char-img" src="images/standing-seo.png" alt="서이현">
           </div>
-          <img class="char-decoration" src="images/sd-seo.png" alt="" aria-hidden="true">
         </div>
 
         <!-- 오른쪽: 캐릭터 정보 -->
         <div class="character-panel">
           <div class="char-head">
-            <svg class="char-emblem" viewBox="0 0 64 64" aria-hidden="true">
-              <rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)" fill="currentColor"/>
-              <rect x="27" y="27" width="10" height="10" transform="rotate(45 32 32)" style="fill: var(--dark)"/>
-              <g fill="currentColor" opacity="0.55">
-                <rect x="28" y="2" width="8" height="8" transform="rotate(45 32 6)"/>
-                <rect x="28" y="54" width="8" height="8" transform="rotate(45 32 58)"/>
-                <rect x="2" y="28" width="8" height="8" transform="rotate(45 6 32)"/>
-                <rect x="54" y="28" width="8" height="8" transform="rotate(45 58 32)"/>
-              </g>
-            </svg>
             <div>
               <p class="character-number" id="charNumber">CHARACTER 01</p>
-              <h3 class="char-name">서이현</h3>
+              <div class="char-name-row">
+                <h3 class="char-name">서이현</h3>
+                <div class="char-icon">
+                  <img class="char-decoration" src="images/sd-seo.png" alt="" aria-hidden="true">
+                </div>
+              </div>
               <p class="char-role" id="charRole">체육 선생님</p>
             </div>
           </div>
@@ -244,7 +244,7 @@
 
       </div>
     </section>
-    
+
     <!-- ========== 5. 세계관 ========== -->
     <section class="world" id="world">
       <h2 class="title">세계관</h2>
@@ -269,7 +269,7 @@
     <!-- ========== 6. 사전예약 ========== -->
     <section class="prereg" id="prereg">
       <h2 class="title">사전예약</h2>
-      <p class="prereg-date">출시 예정일 <strong>[출시일]</strong></p>
+      <p class="prereg-date">출시 예정일 <strong>추후 공개</strong></p>
 
       <!-- 달성 보상 -->
       <div class="milestone">
@@ -288,12 +288,12 @@
             <span>호감도 선물</span>
           </div>
           <div class="milestone-item">
-            <div class="milestone-icon"><img src="images/prereg-reward-icon3.png" alt="" loading="lazy"></div>
+            <div class="milestone-icon"><img src="images/prereg-profile.png" alt="한정 프로필" loading="lazy"></div>
             <strong>30,000명</strong>
             <span>한정 프로필</span>
           </div>
           <div class="milestone-item">
-            <div class="milestone-icon"><img src="images/prereg-reward-icon3.png" alt="" loading="lazy"></div>
+            <div class="milestone-icon reward-pending" aria-label="이미지 준비 중">?</div>
             <strong>40,000명</strong>
             <span>한정 코스튬</span>
           </div>
@@ -363,23 +363,23 @@
 
     <div class="team-info">
       <h3>HEART TRIGGER</h3>
-      <p>제작팀 | 팀 이름 입력</p>
+      <p>제작팀 | 추후 공개</p>
 
       <div class="team-members">
-        <span>팀원 이름 입력</span>
-        <span>팀원 이름 입력</span>
-        <span>팀원 이름 입력</span>
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
 
       <a href="https://x.com/HEARTTRIGG07" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-x">
-  <img class="x-logo" src="images/x-logo.png" alt="" aria-hidden="true">
+  <img class="x-logo" src="images/x-logo.svg" alt="" aria-hidden="true">
   공식 X 방문하기
 </a>
     </div>
   </footer>
 
   <script src="script.js"></script>
-    <script src="script.js"></script>
   <script src="glitch.js"></script>
+  <script src="slider.js"></script>
 </body>
 </html>
