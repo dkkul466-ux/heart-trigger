@@ -10,9 +10,11 @@ const posts = [
     cat: "공지",
     title: "G-STAR 2026 참가 안내",
     date: "",
+    image: "images/gstar-booth-map.png",
     body: [
       "HEART TRIGGER가 G-STAR 2026에 참가합니다.",
-      "부스 위치 및 현장 이벤트: [내용 입력]"
+      "부스 위치: BTC 제1전시장 C02",
+      "현장 이벤트: [내용 입력]"
     ]
   },
   {

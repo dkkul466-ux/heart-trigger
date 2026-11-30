@@ -1145,7 +1145,7 @@ section {
   background: var(--main);
   clip-path: polygon(0 0, 100% 0, 100% 90%, 94% 100%, 0 100%);
 }
-.gstar-visual img { width: 100%; height: 100%; object-fit: cover; }
+.gstar-visual img { width: 100%; height: 100%; object-fit: contain; }   /* 배치도가 잘리지 않게 전체 표시 */
 
 .gstar-info { padding: 36px; }
 .gstar-info h3 { margin-bottom: 24px; font-size: 30px; }
