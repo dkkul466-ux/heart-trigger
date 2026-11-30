@@ -600,16 +600,82 @@ section {
 .tab:hover { color: var(--text); }
 .tab.is-active { color: var(--text); border-bottom-color: var(--point); }
 
-.news-list ul { padding: 0; list-style: none; }
-.news-list li {
+.news-list ul { margin: 0; padding: 0; list-style: none; }
+.news-list li { border-bottom: 1px solid var(--line); }
+
+.news-item {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   padding: 16px 4px;
-  border-bottom: 1px solid var(--line);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
 }
-.news-list li span { flex-shrink: 0; color: var(--point); font-size: 13px; font-weight: 800; }
-.news-list li em { margin-left: auto; flex-shrink: 0; color: var(--sub); font-size: 13px; font-style: normal; }
+.news-item:hover { background: rgba(255, 255, 255, 0.04); }
+.news-item:hover strong { color: var(--point); }
+.news-item span { flex-shrink: 0; color: var(--point); font-size: 13px; font-weight: 800; }
+.news-item strong {
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;          /* 제목이 길면 … 으로 줄임 */
+  transition: color 0.2s;
+}
+.news-item em { margin-left: auto; flex-shrink: 0; color: var(--sub); font-size: 13px; font-style: normal; }
+.news-new {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  background: var(--point);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  font-style: normal;
+}
+.news-empty { padding: 24px 4px; color: var(--sub); }
+
+/* 페이지 번호 */
+.news-pager { display: flex; justify-content: center; gap: 6px; margin-top: 16px; }
+.news-pager:empty { display: none; }
+.news-pager button {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--sub);
+  font-weight: 700;
+  cursor: pointer;
+}
+.news-pager button.is-active { border-color: var(--point); color: var(--text); }
+
+/* 글 본문 */
+.news-detail { padding-top: 16px; }
+.news-back {
+  margin-bottom: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sub);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.news-back:hover { color: var(--text); }
+.news-detail-cat { color: var(--point); font-size: 13px; font-weight: 800; }
+.news-detail-title { margin: 6px 0 4px; font-size: 22px; }
+.news-detail-date { margin: 0 0 20px; color: var(--sub); font-size: 13px; }
+.news-detail-date:empty { display: none; }
+.news-detail-body {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  line-height: 1.7;
+}
+.news-detail-body p { margin: 0 0 10px; }
 
 
 /* ========== 5-4. 캐릭터 ========== */

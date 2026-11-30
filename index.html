@@ -161,18 +161,24 @@
 
         <div class="news-list">
           <div class="tabs" role="tablist">
-            <button class="tab is-active" type="button">전체</button>
-            <button class="tab" type="button">공지</button>
-            <button class="tab" type="button">이벤트</button>
-            <button class="tab" type="button">업데이트</button>
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-cat="전체">전체</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-cat="공지">공지</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-cat="이벤트">이벤트</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-cat="업데이트">업데이트</button>
           </div>
 
-          <ul>
-            <li><span>공지</span> 정식 출시 안내 예정</li>
-            <li><span>이벤트</span> 리딤코드 이벤트 안내 <em>2027.03.11~03.14</em></li>
-            <li><span>업데이트</span> 업데이트 소식 준비 중</li>
-            <li><span>공지</span> G-STAR 2026 참가 안내</li>
-          </ul>
+          <!-- 목록: board.js가 자동으로 채움 -->
+          <ul id="newsList"></ul>
+          <div class="news-pager" id="newsPager"></div>
+
+          <!-- 글 본문: 제목을 누르면 보임 -->
+          <article class="news-detail" id="newsDetail" hidden>
+            <button class="news-back" type="button">← 목록으로</button>
+            <span class="news-detail-cat"></span>
+            <h3 class="news-detail-title"></h3>
+            <p class="news-detail-date"></p>
+            <div class="news-detail-body"></div>
+          </article>
         </div>
       </div>
     </section>
@@ -381,5 +387,6 @@
   <script src="script.js?v=4"></script>
   <script src="glitch.js?v=4"></script>
   <script src="slider.js?v=4"></script>
+  <script src="board.js?v=4"></script>
 </body>
 </html>

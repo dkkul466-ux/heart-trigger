@@ -27,7 +27,6 @@ if (slider) {
   function goTo(index) {
     // 끝에서 다음을 누르면 처음으로, 처음에서 이전을 누르면 끝으로
     current = (index + slides.length) % slides.length;
-    slider.querySelector(".slider-count").textContent = `${String(current+1).padStart(2,"0")} / ${String(slides.length).padStart(2,"0")}`;
     track.style.transform = `translateX(-${current * 100}%)`;
 
     dots.forEach((dot, i) => {
