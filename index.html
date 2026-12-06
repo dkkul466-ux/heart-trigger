@@ -1123,6 +1123,21 @@ section {
   filter: brightness(0) invert(1);
 }
 
+/* 공식 SNS 버튼 묶음: X 버튼 아래에 디스코드 버튼을 세로로 배치 */
+.social-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.social-links .btn { min-width: 270px; }
+.discord-logo {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+  flex-shrink: 0;
+}
+
 /* ========== 6. 태블릿 (900px 이하) ========== */
 @media (max-width: 900px) {
   :root {
@@ -2520,19 +2535,19 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 }
 
 /* ---------------------------------------------------------------
-   v32-3 · 세계관: 비비드 핑크 윈도우 + 핑크 회로
+   v32-3 · 세계관: 블루 윈도우(데이터 손상 화면 색) + 핑크 회로
    --------------------------------------------------------------- */
-#world{--w-pink:#ff2d8a; --w-holo:linear-gradient(90deg,#ff2d8a 0%,#ff4fa3 55%,#ff7dbd 100%); --w-edge:#ff9ccc}
+#world{--w-pink:#2b38e6; --w-holo:linear-gradient(90deg,#2433e8 0%,#2b38e6 55%,#4f5cff 100%); --w-edge:#9aa3ff}
 #world .ht-terminal,#world .wd-error,#world .wd-bgwin,#world .ht-terminal .world-card,#world .ht-mark{
-  box-shadow:inset -2px -2px 0 #b3125f,inset 2px 2px 0 #ffd3e7,6px 6px 0 rgba(255,45,138,.45)!important}
+  box-shadow:inset -2px -2px 0 #1a22a8,inset 2px 2px 0 #d6daff,6px 6px 0 rgba(43,56,230,.45)!important}
 #world .ht-terminal-bar,#world .ht-terminal .world-card h3,#world .ht-mark::before,#world .wd-bgbar{color:#fff!important}
 #world .ht-terminal .world-card h3::after{color:#fff; opacity:.9}
 #world .ht-terminal-bar > span:first-child::before{background:#fff!important}
-#world .wd-btns i{color:#ff2d8a; background:#fff0f7; box-shadow:inset -1px -1px 0 #c4407f,inset 1px 1px 0 #fff}
-#world .ht-terminal-bar button{color:#ff2d8a!important; background:#fff0f7!important; box-shadow:inset -1px -1px 0 #c4407f,inset 1px 1px 0 #fff}
+#world .wd-btns i{color:#2b38e6; background:#eef0ff; box-shadow:inset -1px -1px 0 #4a52b8,inset 1px 1px 0 #fff}
+#world .ht-terminal-bar button{color:#2b38e6!important; background:#eef0ff!important; box-shadow:inset -1px -1px 0 #4a52b8,inset 1px 1px 0 #fff}
 #world .wd-error-bar{background:var(--w-holo)}
-#world .wd-error-ico{background:#ff2d8a}
-#world .wd-error{background:#fff0f7!important}
+#world .wd-error-ico{background:#2b38e6}
+#world .wd-error{background:#eef0ff!important}
 #world .ht-terminal .world-card h3{font-weight:800}
 /* 회로: 같은 핑크 */
 #world .cy-grid{opacity:.6!important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%23ff2d8a' stroke-width='1'%3E %3Crect x='30' y='40' width='120' height='60'/%3E%3Crect x='52' y='58' width='40' height='22'/%3E %3Cpath d='M0 130H90l20 20h70V60h60'/%3E%3Cpath d='M150 70h40l14-14h60'/%3E%3Cpath d='M264 56V20h90' stroke-dasharray='6 5'/%3E %3Crect x='250' y='110' width='110' height='70'/%3E%3Cpath d='M305 180v60h-60l-18 18H140'/%3E %3Cpath d='M10 210h70v90h50' /%3E%3Crect x='130' y='280' width='70' height='46'/%3E%3Crect x='146' y='292' width='22' height='18'/%3E %3Cpath d='M200 300h90l20-20h110'/%3E%3Cpath d='M360 180h60M360 150h30l14 14h16'/%3E %3Crect x='300' y='330' width='90' height='60'/%3E%3Cpath d='M345 390v30M0 360h60l16 16h40v44'/%3E %3Cpath d='M40 0v24M230 0v34h-40' stroke-dasharray='5 4'/%3E%3Cpath d='M230 380h50' stroke-dasharray='5 4'/%3E %3Cpath d='M110 210h80v50' /%3E%3Crect x='186' y='160' width='30' height='30'/%3E %3C/svg%3E"),
@@ -2818,13 +2833,13 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 #world .ht-terminal .wdeck .wd-win h3::after{content:"_ □";margin-left:auto;order:1;letter-spacing:.4em}
 #world .wd-n{margin-left:10px;font:700 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;opacity:.85}
 #world .wd-x{order:2;display:grid;place-items:center;width:30px;height:24px;margin-left:4px;padding:0;border:0;cursor:pointer;
-  font:800 15px/1 ui-monospace,Menlo,Consolas,monospace;color:#ff2d8a;background:#fff0f7;box-shadow:inset -1px -1px 0 #c4407f,inset 1px 1px 0 #fff}
+  font:800 15px/1 ui-monospace,Menlo,Consolas,monospace;color:#2b38e6;background:#eef0ff;box-shadow:inset -1px -1px 0 #4a52b8,inset 1px 1px 0 #fff}
 #world .wd-x:hover{background:#fff}
-#world .wd-x:active{box-shadow:inset 1px 1px 0 #c4407f,inset -1px -1px 0 #fff}
+#world .wd-x:active{box-shadow:inset 1px 1px 0 #4a52b8,inset -1px -1px 0 #fff}
 #world .wd-x:focus-visible,#world .wd-reopen:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #world .wd-reopen{justify-self:center;align-self:center;min-height:44px;padding:0 18px;border:0;cursor:pointer;
-  font:800 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#ff2d8a;background:#fff0f7;
-  box-shadow:inset -2px -2px 0 #c4407f,inset 2px 2px 0 #fff,4px 4px 0 rgba(255,45,138,.45)}
+  font:800 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#2b38e6;background:#eef0ff;
+  box-shadow:inset -2px -2px 0 #4a52b8,inset 2px 2px 0 #fff,4px 4px 0 rgba(43,56,230,.45)}
 #world .wd-reopen[hidden]{display:none}
 @media(max-width:700px){#world .ht-terminal .wdeck{padding:0 10px 20px 0;margin:22px 14px 0!important}
   #world .ht-terminal .wdeck .wd-win{transform:translate(calc(var(--pos) * 10px),calc(var(--pos) * 10px))}}
@@ -2934,11 +2949,89 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 #prereg .prereg-form input[type=email]{background:#17182d!important;border:1px solid #a38ab8!important;border-radius:7px;padding:14px!important;font-size:16px!important}
 #prereg .prereg-form .btn{clip-path:none!important;border-radius:7px;background:linear-gradient(110deg,#b64c85,#8b63b1)!important;color:white!important;min-height:48px}
 }
+
+/* G-STAR booth map: preserve the original image proportions on all screens. */
+#gstar .gstar-visual{min-height:0!important;height:auto!important;clip-path:none;align-self:start;display:flex;flex-direction:column;gap:0}
+#gstar .gstar-visual img{display:block;width:100%!important;height:auto!important;object-fit:contain!important}
+#gstar .gstar-visual .gstar-banner{aspect-ratio:1100/220!important}
+#gstar .gstar-visual .gstar-map{aspect-ratio:1280/982!important}
+/* Illustrator student ID artwork, recovered outside the artboard */
+#characters .nb-card .ht14-id{position:relative!important;background:#fff!important;border:1px solid #203f74!important;border-radius:6px!important;isolation:isolate}
+#characters .nb-card .ht14-id .id-top{background:#fff url('assets/student-id-top.webp') center top/100% 100% no-repeat!important;border-bottom:0!important;position:relative!important;overflow:hidden}
+#characters .nb-card .ht14-id .id-top span{color:#fff!important}
+#characters .nb-card .ht14-id .id-top b{color:#ffd24a!important}
+#characters .nb-card .ht14-id .id-body{position:relative;background:transparent!important}
+#characters .nb-card .ht14-id .id-body::before{content:"";position:absolute;bottom:0;left:0;right:0;height:28px;background:url('assets/student-id-bottom.webp') center bottom/100% 100% no-repeat;pointer-events:none;z-index:-1}
+#characters .nb-card .ht14-id .id-info h3{color:#203f74!important}
+#characters .nb-card .ht14-id .id-info p{color:#203f74!important}
+#characters .nb-card .ht14-id .id-photo{border:1px solid #203f74!important}
+#characters .nb-card .ht14-id .id-code{position:relative;z-index:1;background:#fff;border-radius:2px;width:max-content;max-width:100%;padding:2px 3px}
+
+#characters .nb-card .ht14-id .id-top{padding-left:29px!important}
+#characters .nb-card .ht14-id .id-top::before{content:"";position:absolute;left:5px;top:3px;width:21px;height:24px;background:url('assets/school-crest.png') center/contain no-repeat;filter:drop-shadow(0 0 1px #fff)}
+#characters .nb-card .ht14-id .id-top span{font-size:5.8px!important;max-width:87px;white-space:normal;line-height:1.1!important}
+#characters .nb-card .ht14-id .school-crest{position:absolute!important;object-fit:contain;opacity:.12!important;pointer-events:none;z-index:-1}
+#characters .nb-card .ht14-id .id-info{position:relative;isolation:isolate}
+
+/* Preregistration campaign — reward pass */
+#prereg{background:radial-gradient(ellipse at 90% 0%,#45345a 0,transparent 55%),linear-gradient(145deg,#20243e,#171a30 80%)!important;position:relative}
+#prereg .milestone{position:relative;padding:clamp(18px,3vw,36px)!important;margin-bottom:28px!important;border:1px solid #9d729b!important;border-top:3px solid #f5a0c7!important;border-radius:16px!important;background:linear-gradient(150deg,#30304b,#22233b 70%)!important;box-shadow:0 14px 32px #11142665!important;overflow:hidden}
+#prereg .sub-title{font-size:clamp(22px,3vw,30px)!important;margin:0 0 8px!important;color:#fff!important}
+#prereg .milestone-desc{color:#d8cde5!important;font-size:14px!important;margin:0 0 24px!important}
+#prereg .campaign-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:11px;font-weight:800;letter-spacing:.15em;color:#fbb9d7}
+#prereg .campaign-eyebrow span:last-child{border:1px solid #d595b8;padding:4px 8px;border-radius:4px}
+#prereg .milestone-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important;counter-reset:reward;background:none!important;border:0!important}
+#prereg .milestone-list .milestone-item,#prereg .milestone-list .milestone-item:last-child:nth-child(odd){counter-increment:reward;position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;min-width:0;padding:12px 8px 15px!important;background:linear-gradient(165deg,#f7eff9,#e8dced)!important;border:1px solid #c4a4c9!important;border-radius:10px!important;clip-path:none!important;box-shadow:0 4px 0 #10132855!important;color:#302747!important;grid-column:auto!important}
+#prereg .milestone-list .milestone-item::before{content:"STAGE " counter(reward,decimal-leading-zero);align-self:stretch;text-align:left;color:#745c85;font-size:10px;letter-spacing:.1em;font-weight:800;border-bottom:1px dashed #baa7c5;padding:0 0 7px}
+#prereg .milestone-list .milestone-icon{width:min(100%,112px)!important;height:auto!important;aspect-ratio:1!important;max-width:112px!important;margin:0!important;background:radial-gradient(circle,#6e578d,#29243f 80%)!important;border:1px solid #8d709e!important;border-radius:8px!important;box-shadow:inset 0 0 14px #15152b70!important;overflow:hidden}
+#prereg .milestone-list .milestone-icon img{width:100%;height:100%;object-fit:contain}
+#prereg .milestone-list .milestone-item strong{color:#8c336e!important;font-size:clamp(14px,1.6vw,21px)!important;line-height:1.2;font-weight:900;align-self:center!important}
+#prereg .milestone-list .milestone-item span{color:#352c49!important;font-size:13px!important;align-self:center!important;line-height:1.4}
+#prereg .milestone-list .milestone-item:last-child:nth-child(odd){background:linear-gradient(155deg,#fce5ef,#ddc6ef)!important;border-color:#f1a6ca!important}
+#prereg .milestone-progress{position:relative;height:14px!important;margin:25px 0 10px!important;background:#15182b!important;border:1px solid #817091!important;border-radius:8px!important;overflow:hidden!important}
+#prereg .milestone-progress::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#bfaac63d calc(20% - 1px) 20%)}
+#prereg .milestone-fill{background:linear-gradient(90deg,#a991f5,#f79ac2)!important;border-radius:8px}
+#prereg .milestone-count{font-size:14px!important;color:#ffe1ef!important;text-align:right!important;margin:0!important}
+#prereg .rewards{display:grid!important;grid-template-columns:1.6fr repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:0 0 26px!important;background:none!important;border:none!important;clip-path:none!important;overflow:visible!important}
+#prereg .rewards .reward{position:relative;min-width:0;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:18px!important;border:1px solid #706184!important;border-radius:12px!important;clip-path:none!important;background:#282943!important;box-shadow:0 4px 0 #12152870!important}
+#prereg .rewards .reward:not(.reward-main)::before{content:"";display:block;flex:none;width:54px;height:54px;border:1px solid #9480ac;border-radius:9px;background:radial-gradient(circle,#70547855,transparent),var(--reward-art) center/contain no-repeat}
+#prereg .rewards .reward:nth-child(2){--reward-art:url('assets/costume-silhouette.webp')}
+#prereg .rewards .reward:nth-child(3){--reward-art:url('assets/370850047e.webp')}
+#prereg .rewards .reward:nth-child(4){--reward-art:url('assets/50cb20c316.webp')}
+#prereg .rewards .reward h3{margin:0!important;color:#fff!important;font-size:16px!important;line-height:1.35;align-self:auto!important}
+#prereg .rewards .reward p{margin:0!important;color:#ddd2e9!important;font-size:13px!important;text-align:left!important;line-height:1.5;align-self:auto!important}
+#prereg .rewards .reward-main{justify-content:center!important;background:linear-gradient(135deg,#a83f78,#714b98)!important;border-color:#f0aed0!important;overflow:hidden}
+#prereg .rewards .reward-main::after{content:"♥";position:absolute;right:-12px;bottom:-47px;font-size:150px;line-height:1;color:#ffffff0f;pointer-events:none}
+#prereg .rewards .reward-main h3{font-size:23px!important}
+#prereg .rewards .reward-main .sticker{margin:0 0 5px!important;background:#fff0f6!important;color:#71335e!important;transform:rotate(-4deg)}
+#prereg .prereg-form{max-width:none!important;padding:clamp(18px,3vw,30px)!important;border:1px solid #a77aa4!important;border-radius:14px!important;background:#24243d!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(160px,260px);gap:12px!important;align-items:center}
+#prereg .form-heading{grid-column:1/-1;font-size:22px;font-weight:800;color:#fff}
+#prereg .form-heading small{display:block;font-size:12px;color:#cfbddf;font-weight:500;margin-top:4px}
+#prereg .prereg-form input[type=email]{min-width:0;width:100%;grid-column:1;background:#15172c!important;border:1px solid #a38ab8!important;border-radius:8px!important;color:white!important;padding:15px!important;font-size:16px!important}
+#prereg .prereg-form .btn{grid-column:2;grid-row:2;clip-path:none!important;border-radius:8px!important;min-height:52px;background:linear-gradient(100deg,#f09ac4,#bda3ed)!important;color:#24213a!important;font-weight:900!important}
+#prereg .prereg-agree,#prereg .form-msg{grid-column:1/-1}
+#prereg .form-msg:empty{display:none}
+@media(max-width:760px){
+#prereg .milestone-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#prereg .milestone-list .milestone-item:last-child:nth-child(odd){grid-column:1/-1!important}
+#prereg .rewards{grid-template-columns:1fr!important;gap:9px!important}
+#prereg .rewards .reward:not(.reward-main){display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;gap:4px 12px!important;align-items:center!important;padding:12px!important}
+#prereg .rewards .reward:not(.reward-main)::before{grid-row:1/3}
+#prereg .prereg-form{grid-template-columns:1fr!important}
+#prereg .prereg-form .btn{grid-column:1;grid-row:auto;order:2}
+#prereg .prereg-agree{order:1}
+#prereg .form-msg{order:3}
+}
+
+/* 밝은 모드(campus-mode)일 때는 밝은 로고, 세계관 이후 어두운 화면에서는 기존 로고 */
+.nav-logo .logo-light{display:none}
+body.campus-mode .nav-logo .logo-dark{display:none}
+body.campus-mode .nav-logo .logo-light{display:block}
 </style></head>
 <body>
 <!-- ========== 상단 메뉴 ========== -->
 <header class="nav" id="nav">
-<a class="nav-logo" href="#hero"><img alt="HEART TRIGGER" src="assets/ee66def400.webp"/></a>
+<a class="nav-logo" href="#hero"><img alt="HEART TRIGGER" class="logo-dark" src="assets/ee66def400.webp"/><img alt="HEART TRIGGER" class="logo-light" src="assets/logo-light.webp"/></a>
 <nav aria-label="주 메뉴" class="nav-menu" id="navMenu">
 <a href="#hero">홈</a>
 <a href="#launch">출시</a>
@@ -2967,7 +3060,7 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 <!-- ========== 1. 메인 ========== -->
 <section class="hero" id="hero">
 <div class="campus-pass" aria-hidden="true"><b>HT / CAMPUS LIFE</b><span>01 — SCHOOL DAYS</span><i>✦ ♥ ✦</i></div><div class="hero-content">
-<img alt="HEART TRIGGER 로고" class="hero-logo" src="assets/ee66def400.webp"/>
+<img alt="HEART TRIGGER 로고" class="hero-logo" src="assets/logo-light.webp"/>
 <p class="hero-catch">미소녀를 공략하고 함께 악의 무리를 물리치자!</p>
 <div class="hero-buttons">
 <a class="btn" href="#prereg">사전등록</a>
@@ -3098,7 +3191,7 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 <span aria-hidden="true" class="nb-doodle mk-b d1"><svg viewbox="0 0 60 30"><path d="M4 8 Q10 2 16 8 T28 8" pathlength="1"></path><path d="M8 18 Q14 12 20 18 T32 18" pathlength="1"></path><path d="M14 27h2" pathlength="1"></path></svg></span><span aria-hidden="true" class="nb-doodle t mk-r d2">ㅠㅠ</span><span aria-hidden="true" class="nb-doodle t mk-k d3">네...</span>
 <span aria-hidden="true" class="nb-doodle mk-r d4"><svg viewbox="0 0 60 70"><path d="M18 26 C10 10 14 2 20 4 C26 6 26 18 26 24" pathlength="1"></path><path d="M38 24 C38 14 42 4 48 6 C54 8 50 20 44 28" pathlength="1"></path><path d="M14 40 C12 26 24 22 32 23 C44 24 52 30 50 42 C48 54 38 58 30 58 C20 58 14 50 14 40Z" pathlength="1"></path><path d="M24 38v2M38 38v2" pathlength="1"></path><path d="M26 46 Q31 51 36 46" pathlength="1"></path><path d="M18 66 Q30 62 44 66" pathlength="1"></path></svg></span><span aria-hidden="true" class="nb-doodle mk-k d5"><svg viewbox="0 0 110 50"><path d="M4 44 L30 30 L22 26 L46 18 L40 12 L70 8" pathlength="1"></path><path d="M70 8 L84 22" pathlength="1"></path><path d="M76 4 C88 -2 96 10 92 20" pathlength="1"></path><path d="M100 6 L104 18" pathlength="1"></path></svg></span><span aria-hidden="true" class="nb-doodle t mk-k d6">뭐냐</span>
 <span aria-hidden="true" class="nb-doodle t mk-r d7">!?</span><span aria-hidden="true" class="nb-doodle t mk-k d8">하하!</span>
-<div class="nb-board" id="nbBoard"><div aria-haspopup="dialog" aria-label="서이현 교원증 — 관찰 수첩 열기" class="nb-hang" data-pal="0" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">수업 시간에 집중해라.<br/>과제는 잊지 말 것!</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card"><div class="ht14-id"><div class="id-top"><span>서이현  /  HEART TRIGGER</span><b>교원증</b></div><div class="id-body"><div class="id-photo"><img alt="서이현 증명사진" src="assets/32bfae2327.webp"/></div><div class="id-info"><svg aria-hidden="true" class="id-watermark" viewbox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="60" cy="60" r="43"></circle><circle cx="60" cy="60" r="32" stroke-dasharray="3 4"></circle><path d="M60 3V26 M60 94V117 M3 60H26 M94 60H117 M60 78 C48 68 35 59 42 49 C47 41 56 43 60 50 C64 43 73 41 78 49 C85 59 72 68 60 78Z"></path></g></svg><small>PERSONAL IDENTIFICATION</small><h3>서이현</h3><p>체육 선생님</p><dl class="char-stats" id="charStats-0"><div class="char-stat"><dt>전투 스타일</dt><dd>거합도</dd></div><div class="char-stat"><dt>공명 능력</dt><dd>신체 강화</dd></div><div class="char-stat"><dt>좋아하는 것</dt><dd>운동, 스포츠 음료</dd></div></dl><div class="id-code"><i></i><span>HT — 001</span></div></div><img alt="" class="id-sd" src="assets/de20e2f872.webp"/></div></div></div></div><span aria-hidden="true" class="nb-tap">수첩 열기</span></div><div aria-haspopup="dialog" aria-label="류호연 학생증 — 관찰 수첩 열기" class="nb-hang" data-pal="1" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">선생님~ 숙제 너무 많아요!</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card"><div class="ht14-id"><div class="id-top"><span>류호연  /  HEART TRIGGER</span><b>학생증</b></div><div class="id-body"><div class="id-photo"><img alt="류호연 증명사진" src="assets/8f6d785ae0.webp"/></div><div class="id-info"><svg aria-hidden="true" class="id-watermark" viewbox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="60" cy="60" r="43"></circle><circle cx="60" cy="60" r="32" stroke-dasharray="3 4"></circle><path d="M60 3V26 M60 94V117 M3 60H26 M94 60H117 M60 78 C48 68 35 59 42 49 C47 41 56 43 60 50 C64 43 73 41 78 49 C85 59 72 68 60 78Z"></path></g></svg><small>PERSONAL IDENTIFICATION</small><h3>류호연</h3><p>태권소녀</p><dl class="char-stats" id="charStats-1"><div class="char-stat"><dt>전투 스타일</dt><dd>태권도</dd></div><div class="char-stat"><dt>공명 능력</dt><dd>감각 증폭</dd></div><div class="char-stat"><dt>좋아하는 것</dt><dd>스마트폰, 여우 인형</dd></div></dl><div class="id-code"><i></i><span>HT — 002</span></div></div><img alt="" class="id-sd" src="assets/34050deb9d.webp"/></div></div></div></div><span aria-hidden="true" class="nb-tap">수첩 열기</span></div><div aria-haspopup="dialog" aria-label="정유나 학생증 — 관찰 수첩 열기" class="nb-hang" data-pal="2" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">흑염의 힘이 깨어난다…</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card"><div class="ht14-id"><div class="id-top"><span>정유나  /  HEART TRIGGER</span><b>학생증</b></div><div class="id-body"><div class="id-photo"><img alt="정유나 증명사진" src="assets/9d0b5f1584.webp"/></div><div class="id-info"><svg aria-hidden="true" class="id-watermark" viewbox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="60" cy="60" r="43"></circle><circle cx="60" cy="60" r="32" stroke-dasharray="3 4"></circle><path d="M60 3V26 M60 94V117 M3 60H26 M94 60H117 M60 78 C48 68 35 59 42 49 C47 41 56 43 60 50 C64 43 73 41 78 49 C85 59 72 68 60 78Z"></path></g></svg><small>PERSONAL IDENTIFICATION</small><h3>정유나</h3><p>4차원 선배</p><dl class="char-stats" id="charStats-2"><div class="char-stat"><dt>전투 스타일</dt><dd>이능력 전투</dd></div><div class="char-stat"><dt>공명 능력</dt><dd>흑염 조작</dd></div><div class="char-stat"><dt>좋아하는 것</dt><dd>오컬트, 비밀 노트</dd></div></dl><div class="id-code"><i></i><span>HT — 003</span></div></div><img alt="" class="id-sd" src="assets/ccd604ea1e.webp"/></div></div></div></div><span aria-hidden="true" class="nb-tap">수첩 열기</span></div></div>
+<div class="nb-board" id="nbBoard"><div aria-haspopup="dialog" aria-label="서이현 교원증 — 관찰 수첩 열기" class="nb-hang" data-pal="0" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">수업 시간에 집중해라.<br/>과제는 잊지 말 것!</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card"><div class="ht14-id"><div class="id-top"><span>서이현  /  HEART TRIGGER</span><b>교원증</b></div><div class="id-body"><div class="id-photo"><img alt="서이현 증명사진" src="assets/32bfae2327.webp"/></div><div class="id-info"><img class="id-watermark school-crest" src="assets/school-crest.png" alt="" aria-hidden="true"/><small>PERSONAL IDENTIFICATION</small><h3>서이현</h3><p>체육 선생님</p><dl class="char-stats" id="charStats-0"><div class="char-stat"><dt>전투 스타일</dt><dd>거합도</dd></div><div class="char-stat"><dt>공명 능력</dt><dd>신체 강화</dd></div><div class="char-stat"><dt>좋아하는 것</dt><dd>운동, 스포츠 음료</dd></div></dl><div class="id-code"><i></i><span>HT — 001</span></div></div><img alt="" class="id-sd" src="assets/de20e2f872.webp"/></div></div></div></div><span aria-hidden="true" class="nb-tap">수첩 열기</span></div><div aria-haspopup="dialog" aria-label="류호연 학생증 — 관찰 수첩 열기" class="nb-hang" data-pal="1" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">선생님~ 숙제 너무 많아요!</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card"><div class="ht14-id"><div class="id-top"><span>류호연  /  HEART TRIGGER</span><b>학생증</b></div><div class="id-body"><div class="id-photo"><img alt="류호연 증명사진" src="assets/8f6d785ae0.webp"/></div><div class="id-info"><img class="id-watermark school-crest" src="assets/school-crest.png" alt="" aria-hidden="true"/><small>PERSONAL IDENTIFICATION</small><h3>류호연</h3><p>태권소녀</p><dl class="char-stats" id="charStats-1"><div class="char-stat"><dt>전투 스타일</dt><dd>태권도</dd></div><div class="char-stat"><dt>공명 능력</dt><dd>감각 증폭</dd></div><div class="char-stat"><dt>좋아하는 것</dt><dd>스마트폰, 여우 인형</dd></div></dl><div class="id-code"><i></i><span>HT — 002</span></div></div><img alt="" class="id-sd" src="assets/34050deb9d.webp"/></div></div></div></div><span aria-hidden="true" class="nb-tap">수첩 열기</span></div><div aria-haspopup="dialog" aria-label="정유나 학생증 — 관찰 수첩 열기" class="nb-hang" data-pal="2" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">흑염의 힘이 깨어난다…</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card"><div class="ht14-id"><div class="id-top"><span>정유나  /  HEART TRIGGER</span><b>학생증</b></div><div class="id-body"><div class="id-photo"><img alt="정유나 증명사진" src="assets/9d0b5f1584.webp"/></div><div class="id-info"><img class="id-watermark school-crest" src="assets/school-crest.png" alt="" aria-hidden="true"/><small>PERSONAL IDENTIFICATION</small><h3>정유나</h3><p>4차원 선배</p><dl class="char-stats" id="charStats-2"><div class="char-stat"><dt>전투 스타일</dt><dd>이능력 전투</dd></div><div class="char-stat"><dt>공명 능력</dt><dd>흑염 조작</dd></div><div class="char-stat"><dt>좋아하는 것</dt><dd>오컬트, 비밀 노트</dd></div></dl><div class="id-code"><i></i><span>HT — 003</span></div></div><img alt="" class="id-sd" src="assets/ccd604ea1e.webp"/></div></div></div></div><span aria-hidden="true" class="nb-tap">수첩 열기</span></div></div>
 </div></div><span aria-hidden="true" class="nb-wb-tray"><i></i><i></i><i></i></span></div>
 <div aria-hidden="true" class="nb-dots"><i class="is-on"></i><i></i><i></i></div>
 <p class="nb-hint">학생증·교원증을 <b>눌러</b> 관찰 수첩을 펼쳐 보세요</p>
@@ -3147,7 +3240,7 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 <div class="archive-kicker"><span>♥ HEART TRIGGER / APPLICATION FORM</span><span>FILE 06</span></div><h2 class="title">사전예약</h2>
 <p class="prereg-date">출시 예정일 <strong>추후 공개</strong></p>
 <!-- 달성 보상 -->
-<div class="milestone">
+<div class="milestone"><div class="campaign-eyebrow"><span>HEART TRIGGER • REWARD PASS</span><span>05 STAGES</span></div>
 <h3 class="sub-title">사전예약 달성 보상</h3>
 <p class="milestone-desc">예약자 수에 따라 특별한 보상이 개방됩니다!</p>
 <div class="milestone-list">
@@ -3194,7 +3287,7 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 <div class="card reward"><h3>호감도 선물 아이템</h3><p>첫 공략을 도와줄 선물 세트</p></div>
 </div>
 <!-- 신청 폼 -->
-<form class="prereg-form" id="preregForm">
+<form class="prereg-form" id="preregForm"><div class="form-heading">사전예약 신청<small>HEART TRIGGER 출시 소식을 만나보세요. · 시연용</small></div>
 <label class="sr-only" for="email">이메일 주소</label>
 <input id="email" placeholder="이메일 주소" required="" type="email"/>
 <label class="prereg-agree"><input id="agree" type="checkbox"/> 개인정보 수집에 동의합니다</label>
@@ -3209,14 +3302,15 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 <p class="lead">지스타에서 HEART TRIGGER를 만나보세요!</p>
 <div class="gstar-content">
 <div class="gstar-visual">
-<img alt="HEART TRIGGER 지스타 홍보 이미지" loading="lazy" src="assets/175ba3ebe0.webp"/>
+<img alt="HEART TRIGGER 지스타 홍보 이미지" loading="lazy" src="assets/175ba3ebe0.webp" class="gstar-banner"/>
+<img alt="G-STAR 2026 BTC 제1전시장 HEART TRIGGER C02 부스 위치 안내도" loading="lazy" src="assets/gstar-booth-map.webp" class="gstar-map" width="1280" height="982"/>
 </div>
 <div class="card gstar-info">
 <h3>G-STAR 2026</h3>
 <dl>
 <dt>행사 일정</dt><dd>2026.11.19 ~ 11.22</dd>
 <dt>행사 장소</dt><dd>부산 BEXCO</dd>
-<dt>부스 위치</dt><dd>추후 공개</dd>
+<dt>부스 위치</dt><dd>BTC 제1전시장 · C02</dd>
 </dl>
 <a class="btn" href="https://www.gstar.or.kr/" rel="noopener noreferrer" target="_blank">지스타 공식 홈페이지</a>
 </div>
@@ -3234,10 +3328,16 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 <span></span>
 <span></span>
 </div>
+<div class="social-links">
 <a class="btn btn-secondary btn-x" href="https://x.com/HEARTTRIGG07" rel="noopener noreferrer" target="_blank">
 <img alt="" aria-hidden="true" class="x-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjEyMjciIHZpZXdCb3g9IjAgMCAxMjAwIDEyMjciPjxwYXRoIGQ9Ik03MTQuMTYzIDUxOS4yODRMMTE2MC44OSAwSDEwNTUuMDNMNjY3LjEzNyA0NTAuODg3TDM1Ny4zMjggMEgwTDQ2OC40OTIgNjgxLjgyMUwwIDEyMjYuMzdIMTA1Ljg2Nkw1MTUuNDkxIDc1MC4yMThMODQyLjY3MiAxMjI2LjM3SDEyMDBMNzE0LjEzNyA1MTkuMjg0SDcxNC4xNjNaTTU2OS4xNjUgNjg3LjgyOEw1MjEuNjk3IDYxOS45MzRMMTQ0LjAxMSA3OS42OTQ0SDMwNi42MTVMNjExLjQxMiA1MTUuNjg1TDY1OC44OCA1ODMuNTc5TDEwNTUuMDggMTE1MC4zSDg5Mi40NzZMNTY5LjE2NSA2ODcuODU0VjY4Ny44MjhaIiBmaWxsPSIjMDAwIi8+PC9zdmc+Cg=="/>
   공식 X 방문하기
 </a>
+<a class="btn btn-secondary btn-discord" href="https://discord.com/channels/1579105004533588092/1579105005808386080" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="discord-logo" viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>
+  공식 디스코드 방문하기
+</a>
+</div>
 </div>
 </footer>
 <script>// ===== 캐릭터 정보: 이름, 소개, 전신 이미지, SD 이미지, 테마 색 =====
