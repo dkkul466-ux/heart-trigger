@@ -2158,7 +2158,7 @@ body::after {
 #launch:after,#news:after,#characters:after{display:none}
 #characters .cy-bg{display:none}
 #hero{background:linear-gradient(to top,#e9e9fa 0%,#e9e9fae8 12%,#e9e9fa00 57%),url("assets/c37e75bbed.webp") center 30%/cover no-repeat}
-#hero:after{display:none}#hero .hero-catch{text-shadow:0 1px 0 white;color:#24345d}#hero .hero-logo{filter:drop-shadow(0 3px 2px #fff)}
+#hero:after{display:none}#hero .hero-catch{text-shadow:0 1px 0 white;color:#24345d}#hero .hero-logo{filter:none}
 .campus-pass{position:absolute;top:calc(var(--nav-h) + 22px);left:6%;display:grid;gap:3px;background:#fff9fc;color:#354779;border:2px solid #526dc5;padding:10px 17px;transform:rotate(-4deg);box-shadow:5px 5px 0 #a6b5ee;font:700 11px monospace;z-index:2}.campus-pass i{color:#d63d80;font-size:16px}
 #hero .btn-secondary,#launch .btn-secondary{background:#fff9fc;color:#354779;border:1px solid #354779}#hero .btn:not(.btn-secondary),#launch .btn:not(.btn-secondary){background:#d94a7f;color:white}
 #launch .archive-kicker,#news .archive-kicker,#characters .archive-kicker{color:#465da4;border-color:#465da455}#launch .archive-kicker:after,#news .archive-kicker:after,#characters .archive-kicker:after{background:#465da4}
@@ -3025,8 +3025,8 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 
 /* 밝은 모드(campus-mode)일 때는 밝은 로고, 세계관 이후 어두운 화면에서는 기존 로고 */
 .nav-logo .logo-light{display:none}
-body.campus-mode .nav-logo .logo-dark{display:none}
-body.campus-mode .nav-logo .logo-light{display:block}
+body.campus-mode .nav-logo .logo-dark{display:block}
+body.campus-mode .nav-logo .logo-light{display:none}
 </style><style id="wide-board-only">
 @media(min-width:900px){#characters .nb{max-width:1440px!important;width:100%;}#characters .nb-board{gap:clamp(44px,9vw,140px);}}
 </style>
@@ -3037,6 +3037,16 @@ body.campus-mode .nav-logo .logo-light{display:block}
 #characters .school-id-name{position:absolute;left:29%;width:42%;top:69.1%;height:8.1%;background:#fff;color:#000;font-size:11.4cqw;font-weight:900;display:grid;place-items:center;letter-spacing:.15em;line-height:1;white-space:nowrap}
 #characters .school-id-role{position:absolute;left:25%;width:50%;top:7.9%;height:7.6%;background:#203b6b;color:white;font-size:10.5cqw;font-weight:900;display:grid;place-items:center;white-space:nowrap;line-height:1}
 </style>
+<style id="physical-prize-layout">
+#prereg .rewards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#prereg .rewards .reward-main{grid-column:1/-1;display:flex!important;align-items:flex-start!important;padding:clamp(18px,3vw,30px)!important;gap:9px!important}
+#prereg .physical-prizes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin-top:10px}
+#prereg .physical-prizes figure{min-width:0;margin:0;overflow:hidden;border:1px solid #f4d7ee88;border-radius:10px;background:#f7f4fa;color:#382743;text-align:center}
+#prereg .physical-prizes img{display:block;width:100%;height:clamp(100px,15vw,180px);object-fit:contain;background:#fff}
+#prereg .physical-prizes figcaption{padding:10px 4px;font-weight:800;font-size:clamp(12px,1.4vw,17px);line-height:1.35}
+@media(max-width:760px){#prereg .rewards{grid-template-columns:1fr!important}#prereg .physical-prizes{gap:7px}#prereg .physical-prizes img{height:86px}#prereg .physical-prizes figcaption{padding:8px 3px;font-size:11px}}
+</style>
+<style id="clean-whiteboard">#characters .nb-doodle:not(.t),#characters .nb-ghost{display:none!important}</style>
 </head>
 <body>
 <!-- ========== 상단 메뉴 ========== -->
@@ -3070,7 +3080,7 @@ body.campus-mode .nav-logo .logo-light{display:block}
 <!-- ========== 1. 메인 ========== -->
 <section class="hero" id="hero">
 <div class="campus-pass" aria-hidden="true"><b>HT / CAMPUS LIFE</b><span>01 — SCHOOL DAYS</span><i>✦ ♥ ✦</i></div><div class="hero-content">
-<img alt="HEART TRIGGER 로고" class="hero-logo" src="assets/logo-light.webp"/>
+<img alt="HEART TRIGGER 로고" class="hero-logo" src="assets/ee66def400.webp"/>
 <p class="hero-catch">미소녀를 공략하고 함께 악의 무리를 물리치자!</p>
 <div class="hero-buttons">
 <a class="btn" href="#prereg">사전등록</a>
@@ -3201,7 +3211,7 @@ body.campus-mode .nav-logo .logo-light{display:block}
 <span aria-hidden="true" class="nb-doodle mk-b d1"><svg viewbox="0 0 60 30"><path d="M4 8 Q10 2 16 8 T28 8" pathlength="1"></path><path d="M8 18 Q14 12 20 18 T32 18" pathlength="1"></path><path d="M14 27h2" pathlength="1"></path></svg></span><span aria-hidden="true" class="nb-doodle t mk-r d2">ㅠㅠ</span><span aria-hidden="true" class="nb-doodle t mk-k d3">네...</span>
 <span aria-hidden="true" class="nb-doodle mk-r d4"><svg viewbox="0 0 60 70"><path d="M18 26 C10 10 14 2 20 4 C26 6 26 18 26 24" pathlength="1"></path><path d="M38 24 C38 14 42 4 48 6 C54 8 50 20 44 28" pathlength="1"></path><path d="M14 40 C12 26 24 22 32 23 C44 24 52 30 50 42 C48 54 38 58 30 58 C20 58 14 50 14 40Z" pathlength="1"></path><path d="M24 38v2M38 38v2" pathlength="1"></path><path d="M26 46 Q31 51 36 46" pathlength="1"></path><path d="M18 66 Q30 62 44 66" pathlength="1"></path></svg></span><span aria-hidden="true" class="nb-doodle mk-k d5"><svg viewbox="0 0 110 50"><path d="M4 44 L30 30 L22 26 L46 18 L40 12 L70 8" pathlength="1"></path><path d="M70 8 L84 22" pathlength="1"></path><path d="M76 4 C88 -2 96 10 92 20" pathlength="1"></path><path d="M100 6 L104 18" pathlength="1"></path></svg></span><span aria-hidden="true" class="nb-doodle t mk-k d6">뭐냐</span>
 <span aria-hidden="true" class="nb-doodle t mk-r d7">!?</span><span aria-hidden="true" class="nb-doodle t mk-k d8">하하!</span>
-<div class="nb-board" id="nbBoard"><div aria-haspopup="dialog" aria-label="서이현 교원증 — 관찰 수첩 열기" class="nb-hang" data-pal="0" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">수업 시간에 집중해라.<br/>과제는 잊지 말 것!</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card school-id-card"><img class="school-id-art" src="assets/school-id-original.webp" alt="서이현 신분증 디자인"/><img class="school-id-portrait" src="assets/32bfae2327.webp" alt="서이현 증명사진"/><span class="school-id-role">교 원 증</span><span class="school-id-name">서이현</span></div></div><span aria-hidden="true" class="nb-tap">수첩 열기</span></div><div aria-haspopup="dialog" aria-label="류호연 학생증 — 관찰 수첩 열기" class="nb-hang" data-pal="1" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">선생님~ 숙제 너무 많아요!</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card school-id-card"><img class="school-id-art" src="assets/school-id-original.webp" alt="류호연 신분증 디자인"/><img class="school-id-portrait" src="assets/8f6d785ae0.webp" alt="류호연 증명사진"/><span class="school-id-name">류호연</span></div></div><span aria-hidden="true" class="nb-tap">수첩 열기</span></div><div aria-haspopup="dialog" aria-label="정유나 학생증 — 관찰 수첩 열기" class="nb-hang" data-pal="2" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">흑염의 힘이 깨어난다…</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card school-id-card"><img class="school-id-art" src="assets/school-id-original.webp" alt="정유나 신분증 디자인"/><img class="school-id-portrait" src="assets/9d0b5f1584.webp" alt="정유나 증명사진"/></div></div><span aria-hidden="true" class="nb-tap">수첩 열기</span></div></div>
+<div class="nb-board" id="nbBoard"><div aria-haspopup="dialog" aria-label="서이현 교원증 — 관찰 수첩 열기" class="nb-hang" data-pal="0" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">수업 시간에 집중해라.<br/>과제는 잊지 말 것!</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card school-id-card"><img class="school-id-art" src="assets/school-id-original.webp" alt="서이현 신분증 디자인"/><img class="school-id-portrait" src="assets/32bfae2327.webp" alt="서이현 증명사진"/><span class="school-id-role">교 원 증</span><span class="school-id-name">서이현</span></div></div></div><div aria-haspopup="dialog" aria-label="류호연 학생증 — 관찰 수첩 열기" class="nb-hang" data-pal="1" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">선생님~ 숙제 너무 많아요!</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card school-id-card"><img class="school-id-art" src="assets/school-id-original.webp" alt="류호연 신분증 디자인"/><img class="school-id-portrait" src="assets/8f6d785ae0.webp" alt="류호연 증명사진"/><span class="school-id-name">류호연</span></div></div></div><div aria-haspopup="dialog" aria-label="정유나 학생증 — 관찰 수첩 열기" class="nb-hang" data-pal="2" role="button" tabindex="0"><span class="nb-handmemo" aria-hidden="true">흑염의 힘이 깨어난다…</span><span aria-hidden="true" class="nb-loop"><svg preserveaspectratio="none" viewbox="0 0 56 100"><path d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="w" d="M28 99 C10 70 6 18 20 6 Q28 0 36 6 C50 18 46 70 28 99"></path><path class="e" d="M28 96 C12 68 9 20 21 8"></path></svg><i class="nb-mag"></i></span><svg aria-hidden="true" class="nb-hook" viewbox="0 0 26 46"><defs><lineargradient id="nbMetal" x1="0" x2="1"><stop offset="0" stop-color="#8a8e9e"></stop><stop offset=".5" stop-color="#eef0f6"></stop><stop offset="1" stop-color="#777b8c"></stop></lineargradient></defs><rect fill="url(#nbMetal)" height="10" rx="3" width="18" x="4" y="0"></rect><rect fill="url(#nbMetal)" height="8" rx="2" width="8" x="9" y="9"></rect><rect fill="url(#nbMetal)" height="20" rx="4" width="14" x="6" y="16"></rect><circle cx="13" cy="24" fill="#5d6173" r="2.4"></circle><path d="M13 35v4a4 4 0 0 1-4 4" fill="none" stroke="url(#nbMetal)" stroke-linecap="round" stroke-width="3"></path></svg><div class="nb-holder"><div class="nb-card school-id-card"><img class="school-id-art" src="assets/school-id-original.webp" alt="정유나 신분증 디자인"/><img class="school-id-portrait" src="assets/9d0b5f1584.webp" alt="정유나 증명사진"/></div></div></div></div>
 </div></div><span aria-hidden="true" class="nb-wb-tray"><i></i><i></i><i></i></span></div>
 <div aria-hidden="true" class="nb-dots"><i class="is-on"></i><i></i><i></i></div>
 <p class="nb-hint">학생증·교원증을 <b>눌러</b> 관찰 수첩을 펼쳐 보세요</p>
@@ -3261,36 +3271,41 @@ body.campus-mode .nav-logo .logo-light{display:block}
 </div>
 <div class="milestone-item">
 <div class="milestone-icon"><img alt="" loading="lazy" src="assets/50cb20c316.webp"/></div>
-<strong>20,000명</strong>
+<strong>50,000명</strong>
 <span>호감도 선물</span>
 </div>
 <div class="milestone-item">
 <div class="milestone-icon"><img alt="한정 프로필" loading="lazy" src="assets/d4fecda0ab.webp"/></div>
-<strong>30,000명</strong>
+<strong>100,000명</strong>
 <span>한정 프로필</span>
 </div>
 <div class="milestone-item">
 <div class="milestone-icon"><img alt="한정 코스튬 (미공개 실루엣)" loading="lazy" src="assets/costume-silhouette.webp"/></div>
-<strong>40,000명</strong>
+<strong>150,000명</strong>
 <span>한정 코스튬</span>
 </div>
 <div class="milestone-item">
 <div class="milestone-icon"><img alt="" loading="lazy" src="assets/635b3c311c.webp"/></div>
-<strong>50,000명</strong>
+<strong>200,000명</strong>
 <span>특별 보상</span>
 </div>
 </div>
 <div class="milestone-progress">
 <div class="milestone-fill" id="milestoneFill"></div>
 </div>
-<p class="milestone-count" id="milestoneCount">현재 0명 / 목표 50,000명</p>
+<p class="milestone-count" id="milestoneCount">현재 0명 / 목표 200,000명</p>
 </div>
 <!-- 사전예약 보상 -->
 <div class="rewards">
 <div class="card reward reward-main">
 <span class="sticker">추첨</span>
-<h3>사전예약 경품 추첨</h3>
-<p>참여자 중 추첨을 통해 아이패드 등 경품 증정</p>
+<h3>사전예약 실물 경품 추첨</h3>
+<p>사전예약 참여자 중 추첨을 통해 실물 경품을 증정합니다.</p>
+<div class="physical-prizes">
+  <figure><img src="assets/prize-ipad.webp" alt="아이패드" loading="lazy"/><figcaption>아이패드</figcaption></figure>
+  <figure><img src="assets/prize-chicken.webp" alt="치킨 세트" loading="lazy"/><figcaption>치킨 세트</figcaption></figure>
+  <figure><img src="assets/prize-coffee.webp" alt="스타벅스 커피" loading="lazy"/><figcaption>스타벅스 커피</figcaption></figure>
+</div>
 </div>
 <div class="card reward"><h3>히로인 한정 코스튬</h3><p>사전예약자 전원 지급</p></div>
 <div class="card reward"><h3>성장 재화</h3><p>빠른 출발을 위한 육성 재화</p></div>
@@ -3457,7 +3472,7 @@ form.addEventListener("submit", (e) => {
 
 // ===== 사전예약 달성률 =====
 const currentReservations = 0;      // 테스트용 숫자 (실제 예약자 수 아님)
-const targetReservations = 50000;
+const targetReservations = 200000;
 
 const progress = Math.min(100, (currentReservations / targetReservations) * 100);
 
