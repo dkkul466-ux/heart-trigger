@@ -2941,7 +2941,7 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 #prereg .rewards .reward:not(.reward-main){display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;grid-template-rows:auto auto;column-gap:12px!important;row-gap:3px!important;padding:12px!important;align-items:center!important;text-align:left!important}
 #prereg .rewards .reward:not(.reward-main)::before{content:"";grid-row:1/3;width:54px;height:54px;border:1px solid #805d8a;border-radius:7px;background:radial-gradient(circle,#70547888,transparent),var(--reward-art) center/contain no-repeat;background-blend-mode:normal}
 #prereg .rewards .reward:nth-child(2){--reward-art:url('assets/costume-silhouette.webp')}
-#prereg .rewards .reward:nth-child(3){--reward-art:url('assets/370850047e.webp')}
+#prereg .rewards .reward:nth-child(3){--reward-art:url('assets/growth-currency.webp')}
 #prereg .rewards .reward:nth-child(4){--reward-art:url('assets/50cb20c316.webp')}
 #prereg .rewards .reward:not(.reward-main) h3{font-size:14px!important;align-self:end}
 #prereg .rewards .reward:not(.reward-main) p{text-align:left!important;font-size:12px!important;align-self:start}
@@ -2996,7 +2996,7 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 #prereg .rewards .reward{position:relative;min-width:0;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:18px!important;border:1px solid #706184!important;border-radius:12px!important;clip-path:none!important;background:#282943!important;box-shadow:0 4px 0 #12152870!important}
 #prereg .rewards .reward:not(.reward-main)::before{content:"";display:block;flex:none;width:54px;height:54px;border:1px solid #9480ac;border-radius:9px;background:radial-gradient(circle,#70547855,transparent),var(--reward-art) center/contain no-repeat}
 #prereg .rewards .reward:nth-child(2){--reward-art:url('assets/costume-silhouette.webp')}
-#prereg .rewards .reward:nth-child(3){--reward-art:url('assets/370850047e.webp')}
+#prereg .rewards .reward:nth-child(3){--reward-art:url('assets/growth-currency.webp')}
 #prereg .rewards .reward:nth-child(4){--reward-art:url('assets/50cb20c316.webp')}
 #prereg .rewards .reward h3{margin:0!important;color:#fff!important;font-size:16px!important;line-height:1.35;align-self:auto!important}
 #prereg .rewards .reward p{margin:0!important;color:#ddd2e9!important;font-size:13px!important;text-align:left!important;line-height:1.5;align-self:auto!important}
@@ -3027,7 +3027,10 @@ body.campus-mode .nav{background:#f5f3faf5;border-bottom:2px solid #526dc5;color
 .nav-logo .logo-light{display:none}
 body.campus-mode .nav-logo .logo-dark{display:none}
 body.campus-mode .nav-logo .logo-light{display:block}
-</style></head>
+</style><style id="wide-board-only">
+@media(min-width:900px){#characters .nb{max-width:1440px!important;width:100%;}#characters .nb-board{gap:clamp(44px,9vw,140px);}}
+</style>
+</head>
 <body>
 <!-- ========== 상단 메뉴 ========== -->
 <header class="nav" id="nav">
@@ -3118,8 +3121,8 @@ body.campus-mode .nav-logo .logo-light{display:block}
 <!-- 슬라이드 1: 출시 기념 혜택 -->
 <div class="slide">
 <article class="ev" data-tone="sky">
-<div class="ev-art" aria-hidden="true"><span class="ev-burst"></span><span class="ev-word">START!</span><span class="ev-grid"></span><img class="ev-item" src="assets/370850047e.webp" alt=""/><img class="ev-sd" src="assets/34050deb9d.webp" alt=""/><span class="ev-spark k1"></span><span class="ev-spark k2"></span><span class="ev-spark k3"></span></div>
-<div class="ev-copy"><p class="ev-kicker">LAUNCH EVENT / 01</p><h4 class="ev-title"><span>새로운 시작,</span><span>특별한 혜택</span></h4><p class="ev-desc">출시 기념 이벤트 상세 내용은 추후 공개됩니다.</p><img class="sr-only" src="assets/370850047e.webp" alt="성장 재화 이미지"/></div>
+<div class="ev-art" aria-hidden="true"><span class="ev-burst"></span><span class="ev-word">START!</span><span class="ev-grid"></span><img class="ev-item" src="assets/growth-currency.webp" alt=""/><img class="ev-sd" src="assets/34050deb9d.webp" alt=""/><span class="ev-spark k1"></span><span class="ev-spark k2"></span><span class="ev-spark k3"></span></div>
+<div class="ev-copy"><p class="ev-kicker">LAUNCH EVENT / 01</p><h4 class="ev-title"><span>새로운 시작,</span><span>특별한 혜택</span></h4><p class="ev-desc">출시 기념 이벤트 상세 내용은 추후 공개됩니다.</p><img class="sr-only" src="assets/growth-currency.webp" alt="성장 재화 이미지"/></div>
 <div class="ev-stub"><span>♥ HT / SPECIAL BENEFIT</span><b>FILE 01</b><i class="ev-bar" aria-hidden="true"></i><span>DETAILS / COMING SOON</span></div>
 <span class="ev-holo" aria-hidden="true"><i>♥</i>HT</span><span class="ev-tape" aria-hidden="true"></span>
 </article>
@@ -3127,7 +3130,7 @@ body.campus-mode .nav-logo .logo-light{display:block}
 <!-- 슬라이드 2: 리딤코드 -->
 <div class="slide">
 <article class="ev ev--print" data-tone="lav">
-<div class="ev-frame"><img loading="lazy" src="assets/2f330b2295.webp" alt="리딤코드 HRTS2TRG, 유효기간 2027년 3월 11일부터 3월 14일까지"/></div>
+<div class="ev-frame"><img loading="lazy" src="assets/redeem-code-banner.webp" alt="리딤코드 HRTS2TRG, 유효기간 2027년 3월 11일부터 3월 14일까지"/></div>
 <div class="ev-stub"><span>REDEEM CODE</span><b>HRTS2TRG</b><i class="ev-bar" aria-hidden="true"></i><span>2027.03.11 – 03.14</span></div>
 <span class="ev-holo" aria-hidden="true"><i>♥</i>CODE</span><span class="ev-tape" aria-hidden="true"></span><span class="ev-tape t2" aria-hidden="true"></span>
 </article>
@@ -3158,7 +3161,7 @@ body.campus-mode .nav-logo .logo-light{display:block}
 <div class="news-banner">
 <span class="scrap-pin" aria-hidden="true"></span>
 <span class="sticker">NEW</span>
-<img alt="리딤코드 이벤트 안내" src="assets/2f330b2295.webp"/>
+<img alt="리딤코드 이벤트 안내" src="assets/redeem-code-banner.webp"/>
 <div class="news-caption"><span>EVENT / 002</span><strong>리딤코드 이벤트</strong><span>↗</span></div></div>
 <div class="news-list"><span class="scrap-pin" aria-hidden="true"></span><div class="news-paper-head"><span>✦ NOTICE BOARD</span><span>HT / 03</span></div><h3 class="news-paper-title">소식 기록부<span>♥</span></h3>
 <div class="tabs" role="tablist">
@@ -3245,7 +3248,7 @@ body.campus-mode .nav-logo .logo-light{display:block}
 <p class="milestone-desc">예약자 수에 따라 특별한 보상이 개방됩니다!</p>
 <div class="milestone-list">
 <div class="milestone-item">
-<div class="milestone-icon"><img alt="" loading="lazy" src="assets/370850047e.webp"/></div>
+<div class="milestone-icon"><img alt="" loading="lazy" src="assets/growth-currency.webp"/></div>
 <strong>10,000명</strong>
 <span>성장 재화</span>
 </div>
